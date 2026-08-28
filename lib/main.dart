@@ -16,7 +16,7 @@ class TestApp extends StatelessWidget {
           centerTitle: true,
           title: const Text(
             "اختبار ذكاء",
-            style: TextStyle(fontSize: 40.5, fontWeight: FontWeight.bold),
+            style: TextStyle(fontSize: 45.5, fontWeight: FontWeight.bold),
           ),
         ),
         body: const Padding(padding: EdgeInsets.all(15.0), child: TestPage()),
