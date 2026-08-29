@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+
 import 'app_brain.dart';
+
 AppBrain appBrain = AppBrain();
 void main() {
   runApp(const TestApp());
 }
+
 class TestApp extends StatelessWidget {
   const TestApp({super.key});
   @override
@@ -24,14 +27,16 @@ class TestApp extends StatelessWidget {
     );
   }
 }
+
 class TestPage extends StatefulWidget {
   const TestPage({super.key});
   @override
   State<TestPage> createState() => TestPageState();
 }
+
 class TestPageState extends State<TestPage> {
   List<Widget> answerResult = [];
-  int score = 0;
+  int score = 1;
   void userAnswer(bool userAnswer) {
     bool correctAnswer = appBrain.getQuestionAnswer();
     setState(() {
@@ -57,14 +62,21 @@ class TestPageState extends State<TestPage> {
       appBrain.nextQuestion();
     });
   }
+
   @override
   Widget build(BuildContext context) {
+    if (appBrain.isFinished()) {
+      return Center(
+        child: Text(
+          "خلصت! نتيجتك: $score من 4",
+          style: const TextStyle(fontSize: 40, fontWeight: FontWeight.bold),
+        ),
+      );
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // صف الأيقونات فوق الصورة
         Row(children: answerResult),
-        // الصورة والسؤال
         Expanded(
           flex: 5,
           child: Column(
@@ -83,17 +95,12 @@ class TestPageState extends State<TestPage> {
             ],
           ),
         ),
-        // زرار Yes
         Expanded(
           child: Padding(
             padding: const EdgeInsets.all(10.0),
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
-
-              onPressed: () {
-                userAnswer(true);
-              },
-
+              onPressed: () => userAnswer(true),
               child: const Text(
                 "Yes",
                 style: TextStyle(fontSize: 35.5, color: Colors.white),
@@ -101,17 +108,12 @@ class TestPageState extends State<TestPage> {
             ),
           ),
         ),
-
-        // زرار No
         Expanded(
           child: Padding(
             padding: const EdgeInsets.all(10.0),
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
-              onPressed: () {
-                userAnswer(false);
-              },
-
+              onPressed: () => userAnswer(false),
               child: const Text(
                 "No",
                 style: TextStyle(fontSize: 35.5, color: Colors.white),

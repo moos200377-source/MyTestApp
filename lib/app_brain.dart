@@ -25,12 +25,42 @@ class AppBrain{
       questionText: "Are they reading books?",
       questionAnswers: true,
     ),
+    Question(
+      questionImage: 'images/image 5.png',
+      questionText: " ",
+      questionAnswers: true,
+    ),
+    Question(
+      questionImage: 'images/image 6.png',
+      questionText: " ",
+      questionAnswers: true,
+    ),
+    Question(
+      questionImage: 'images/image 7.png',
+      questionText: " ",
+      questionAnswers: true,
+    ),
+    Question(
+      questionImage: 'images/image 8.png',
+      questionText: " ",
+      questionAnswers: true,
+    ),
+    Question(
+      questionImage: 'images/image 9.png',
+      questionText: " ",
+      questionAnswers: true,
+    ),
+    Question(
+      questionImage: 'images/image 10.png',
+      questionText: " ",
+      questionAnswers: true,
+    ),
+    
   ];
   void nextQuestion(){
-if(_questionNumber < _questionGroup.length-1){
 
 _questionNumber++;
-}
+
   }
   String getQuestionText(){
     return _questionGroup[_questionNumber].questionText;
@@ -41,12 +71,9 @@ String getQuestionImage(){
 bool getQuestionAnswer(){
     return _questionGroup[_questionNumber].questionAnswers;
   }
- bool isFinished(){
-if(_questionNumber>=_questionGroup.length-1){
-  return true;
-}else{
-  return false;
-}
+ bool isFinished() {
+  return _questionNumber >= _questionGroup.length;
+
 
  }
 void reset(){
