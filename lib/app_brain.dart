@@ -1,10 +1,9 @@
 import 'questions.dart';
 
-
-class AppBrain{
+class AppBrain {
   int _questionNumber = 0;
 
- final List<Question> _questionGroup = [
+  final List<Question> _questionGroup = [
     Question(
       questionImage: 'images/image 1.png',
       questionText: "Does the boy have a pencil?",
@@ -33,7 +32,7 @@ class AppBrain{
     Question(
       questionImage: 'images/image 6.png',
       questionText: " ",
-      questionAnswers: true,
+      questionAnswers: false,
     ),
     Question(
       questionImage: 'images/image 7.png',
@@ -43,7 +42,7 @@ class AppBrain{
     Question(
       questionImage: 'images/image 8.png',
       questionText: " ",
-      questionAnswers: true,
+      questionAnswers: false,
     ),
     Question(
       questionImage: 'images/image 9.png',
@@ -55,28 +54,28 @@ class AppBrain{
       questionText: " ",
       questionAnswers: true,
     ),
-    
   ];
-  void nextQuestion(){
-
-_questionNumber++;
-
+  void nextQuestion() {
+    _questionNumber++;
   }
-  String getQuestionText(){
+
+  String getQuestionText() {
     return _questionGroup[_questionNumber].questionText;
   }
-String getQuestionImage(){
+
+  String getQuestionImage() {
     return _questionGroup[_questionNumber].questionImage;
   }
-bool getQuestionAnswer(){
+
+  bool getQuestionAnswer() {
     return _questionGroup[_questionNumber].questionAnswers;
   }
- bool isFinished() {
-  return _questionNumber >= _questionGroup.length;
 
+  bool isFinished() {
+    return _questionNumber >= _questionGroup.length;
+  }
 
- }
-void reset(){
-  _questionNumber=0;
-}
+  void reset() {
+    _questionNumber = 0;
+  }
 }
