@@ -78,4 +78,6 @@ class AppBrain {
   void reset() {
     _questionNumber = 0;
   }
+
+  int get totalQuestions => _questionGroup.length;
 }
