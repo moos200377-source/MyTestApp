@@ -18,7 +18,7 @@ class ResultPage extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Image.asset(
-            isGoodScore ? 'images/image 111.png' : 'images/image 0.png',
+            isGoodScore ? 'images/image winner.png' : 'images/image loser.png',
             height: 200,
           ),
           const SizedBox(height: 20),
